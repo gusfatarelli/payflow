@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+
+    # sobe a mesma infraestrutura do docker-compose pra rodar os testes de integração
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: payflow
+          POSTGRES_USER: payflow
+          POSTGRES_PASSWORD: payflow
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U payflow"
+          --health-interval 5s --health-retries 10
+      rabbitmq:
+        image: rabbitmq:3.13-management
+        ports: ["5672:5672"]
+        options: >-
+          --health-cmd "rabbitmq-diagnostics -q ping"
+          --health-interval 10s --health-retries 10
+      redis:
+        image: redis:7
+        ports: ["6379:6379"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+
+      - name: Testes unitários e de integração
+        run: mvn -B verify
+        env:
+          INTEGRACAO: "true"
