@@ -8,6 +8,8 @@ Carteira digital simples: abrir conta, depositar e transferir dinheiro entre con
 
 São os problemas que aparecem em teste técnico de fintech, e quis resolver cada um de um jeito que eu consiga explicar linha por linha.
 
+![Fluxo de uma transferência no PayFlow](docs/imagens/1-fluxo-transferencia.jpg)
+
 ## Tecnologias
 
 Java 21, Spring Boot 3.4, Spring Data JPA, PostgreSQL, Flyway, RabbitMQ, Redis, JUnit 5 + Mockito, Docker Compose e GitHub Actions.
